@@ -1,111 +1,98 @@
-# ThroMind AI Assistant 🚀
+<div align="center">
 
-![ThroMind Logo](./app/assets/thromindLogo.png)
+<img src="./app/assets/thromindLogo.png" alt="ThroMind logo" width="120" />
 
-A next-generation, AI-powered conversational assistant designed for **ThroMind**, a leading technology company based in Sudan. The application serves as an intelligent agent capable of answering questions regarding products, pricing, policies, and general company information, natively supporting both Arabic and English.
+# ThroMind AI Assistant
 
-## ✨ Features
+**A bilingual (Arabic / English) customer-facing AI assistant that answers from a company knowledge base — with streaming responses.**
 
-- **Intelligent Knowledge Base**: Uses a customized JSON knowledge base (`thromind.json`) to accurately respond to customer inquiries.
-- **Bilingual Support**: Fluent in both English and Arabic, automatically responding in the user's preferred language.
-- **Modern UI Edge**: Premium dark-mode interface with glassmorphism, fluid animations (typing indicators), and robust responsiveness built purely with custom CSS.
-- **Vercel AI SDK Integration**: Utilizes the official `ai` and `@ai-sdk/openai` packages for seamless streaming of LLM outputs.
-- **Rate Limit & Error Handling**: Gracefully handles API failures and quota limits with localized user-friendly warnings.
-- **Dockerized**: Fully equipped with a Next.js optimized multi-stage `Dockerfile` and `standalone` output for efficient and lightweight containerized deployment.
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI_GPT--4o--mini-412991?logo=openai&logoColor=white)
+![Vercel AI SDK](https://img.shields.io/badge/Vercel_AI_SDK-000000?logo=vercel&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
-## 🛠️ Tech Stack
+</div>
 
-- **Framework**: [Next.js 16](https://nextjs.org/) (App Directory)
-- **Language**: TypeScript
-- **AI/LLM**: [OpenAI GPT-4o-mini](https://openai.com/) via [Vercel AI SDK v3](https://sdk.vercel.ai/docs)
-- **Database Prep**: DataStax AstraDB / LangChain *(for optional advanced vector searching)*
-- **Styling**: Vanilla Custom CSS
-- **Containerization**: Docker
+## Overview
 
----
+An AI chat assistant built for **ThroMind**, a technology company based in Sudan. It answers visitors' questions about products, pricing, policies and company information, replies in the language the user writes in, and **refuses to invent facts** that are not in its knowledge base.
 
-## 🚀 Getting Started
+## Features
 
-### Prerequisites
-Before you start, ensure you have the following installed on your machine:
-- **Node.js** (v18 or higher)
-- **npm** or **yarn**
-- **Docker** (optional, for containerized run)
+- **Knowledge-grounded answers** — a JSON knowledge base (`app/data/thromind.json`) is injected into the system prompt, so content updates need no re-training or database
+- **Bilingual** — replies in Arabic or English automatically, with RTL-friendly UI
+- **Streaming responses** via the Vercel AI SDK for a responsive chat feel
+- **Graceful failure handling** — localized messages for quota (429) and invalid-key (401) errors
+- **Suggested prompts** and a typing indicator
+- **Production Docker image** — multi-stage build using Next.js `standalone` output
+- Optional vector-search path (Astra DB + LangChain seeding script) for larger knowledge bases
 
-### 1. Clone the repository
-\`\`\`bash
-git clone https://github.com/mosab3482/ThorMind-AI.git
-cd thromind_ai
-\`\`\`
+## Architecture
 
-### 2. Environment Variables
-Create a `.env` file in the root of your project and populate it with your keys.
-\`\`\`env
-# OpenAI
-OPENAI_API_KEY="sk-proj-your-api-key"
+```mermaid
+flowchart LR
+    U[Visitor] --> UI[Next.js chat UI]
+    UI -->|POST /api/chat| API[Route handler]
+    KB[(thromind.json<br/>knowledge base)] --> API
+    API -->|system prompt + history| LLM[OpenAI GPT-4o-mini]
+    LLM -->|token stream| API --> UI
+```
 
-# Astra DB (If using the vector DB module)
-ASTRA_DB_NAMESPACE="default_keyspace"
-ASTRA_DB_COLLECTION="ThorMindAI"
-ASTRA_DB_API_ENDPOINT="https://..."
-ASTRA_DB_APPLICATION_TOKEN="AstraCS:..."
-\`\`\`
+## Tech Stack
 
-*(Note: The current configuration primarily relies on the local JSON file located at `app/data/thromind.json` for high-speed local inference, saving database costs).*
+Next.js 16 (App Router) · React 19 · TypeScript · OpenAI API · Vercel AI SDK · Custom CSS · Docker · (optional) DataStax Astra DB + LangChain
 
-### 3. Local Development Run (Node.js)
-Install the dependencies and start the development server.
-\`\`\`bash
+## Getting Started
+
+```bash
+git clone https://github.com/mosab3482/thromind-ai.git
+cd thromind-ai
 npm install
+cp .env.example .env     # add your OPENAI_API_KEY
 npm run dev
-\`\`\`
-Open [http://localhost:3000](http://localhost:3000) in your browser to start chatting with the AI!
+```
 
----
+Open <http://localhost:3000>.
 
-## 🐳 Docker Deployment
+### Environment variables
 
-The application utilizes the Next.js `standalone` output feature to create extremely optimized, minimal-size Docker images.
+| Variable | Required | Description |
+|---|---|---|
+| `OPENAI_API_KEY` | ✅ | OpenAI API key |
+| `ASTRA_DB_*` | ❌ | Only for the optional vector-DB seeding script |
 
-**1. Build the Docker Image**
-\`\`\`bash
-docker build -t thromind-ai:latest .
-\`\`\`
+### Docker
 
-**2. Run the Docker Container**
-You must pass your `.env` file to the container so that it can access the OpenAI API key.
-\`\`\`bash
-docker run -p 3000:3000 --env-file .env thromind-ai:latest
-\`\`\`
+```bash
+docker build -t thromind-ai .
+docker run -p 3000:3000 --env-file .env thromind-ai
+```
 
-The app will now be available on [http://localhost:3000](http://localhost:3000).
+## Updating the knowledge base
 
----
+Edit `app/data/thromind.json` (products, pricing, policies). It is read on every request, so changes apply immediately in development and on the next deploy in production.
 
-## 📂 Project Structure
+## Project Structure
 
-\`\`\`text
+```
 .
 ├── app/
-│   ├── api/
-│   │   └── chat/route.ts      # Main API endpoint for OpenAI streaming
-│   ├── assets/                # Logos and Images
-│   ├── components/            # Reusable UI Components (Bubble, Loader, Prompts)
-│   ├── data/                  # Company Knowledge Base (thromind.json)
-│   ├── global.css             # Premium styling
-│   ├── layout.tsx             # Root layout and metadata
-│   └── page.tsx               # Main Chat UI Page
-├── scripts/
-│   └── loadDb.ts              # Script for seeding Astra DB embeddings
-├── .dockerignore
-├── Dockerfile                 # Multi-stage optimized Docker build instructions
-└── next.config.ts             # Configured for "standalone" output
-\`\`\`
+│   ├── api/chat/route.ts     # Streaming chat endpoint + system prompt
+│   ├── components/           # Chat bubble, loader, suggested prompts
+│   ├── data/thromind.json    # Knowledge base
+│   ├── layout.tsx · page.tsx · global.css
+├── scripts/loadDb.ts         # Optional: seed Astra DB embeddings
+├── Dockerfile                # Multi-stage, standalone output
+└── next.config.ts
+```
 
-## 📝 Modifying the Knowledge Base
-To update the Company's details, products, pricing (currently strictly set in **USD**), or policies, simply edit the `app/data/thromind.json` file. The AI system prompt dynamically pulls data from this JSON file on every request, ensuring the AI always has the latest information.
+## Roadmap
 
----
+- [ ] Retrieval (RAG) over the vector store for large knowledge bases
+- [ ] Per-IP rate limiting and conversation analytics
+- [ ] Automated evaluation set for answer quality
 
-**Developed for ThroMind AI Assistant.** 
-*Khartoum, Sudan* — *support@thromind.com*
+## Author
+
+[Mosab Mohammed Alawad](https://github.com/mosab3482) · [LinkedIn](https://www.linkedin.com/in/mosab3482/)
