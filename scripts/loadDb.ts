@@ -82,8 +82,8 @@ const createCollection = async (
       },
     });
     console.log("✅ Collection created:", res);
-  } catch (err: any) {
-    if (err?.message?.includes("already exists")) {
+  } catch (err) {
+    if (err instanceof Error && err.message.includes("already exists")) {
       console.log("ℹ️  Collection already exists, skipping creation.");
     } else {
       throw err;

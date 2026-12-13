@@ -40,10 +40,12 @@ export async function POST(req: Request) {
       ],
     });
 
-    const stream = OpenAIStream(response);
+    // The openai v4 stream is compatible at runtime; the `ai` typings target Azure types.
+    const stream = OpenAIStream(response as unknown as Parameters<typeof OpenAIStream>[0]);
     return new StreamingTextResponse(stream);
-  } catch (err: any) {
-    console.error("Chat API error:", err);
+  } catch (error) {
+    const err = error as { status?: number; code?: string };
+    console.error("Chat API error:", error);
 
     // Handle OpenAI-specific errors gracefully
     if (err?.status === 429 || err?.code === "insufficient_quota") {
