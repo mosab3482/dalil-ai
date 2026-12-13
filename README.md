@@ -12,6 +12,8 @@
 ![Vercel AI SDK](https://img.shields.io/badge/Vercel_AI_SDK-000000?logo=vercel&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 
+
+[![CI](https://github.com/mosab3482/thromind-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mosab3482/thromind-ai/actions/workflows/ci.yml)
 </div>
 
 ## Overview
@@ -86,6 +88,15 @@ Edit `app/data/thromind.json` (products, pricing, policies). It is read on every
 ├── Dockerfile                # Multi-stage, standalone output
 └── next.config.ts
 ```
+
+## Tests
+
+```bash
+npm run lint
+OPENAI_API_KEY=placeholder npm run build
+```
+
+CI runs the linter and a production build on every push.
 
 ## Roadmap
 
