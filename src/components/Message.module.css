@@ -1,0 +1,185 @@
+.user {
+  align-self: flex-end;
+  max-width: min(36rem, 88%);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius);
+  background: var(--wash);
+  color: var(--ink);
+}
+
+.user p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.assistant {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.author {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.body {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.body > * + * {
+  margin-top: 0.75em;
+}
+
+.body ul,
+.body ol {
+  padding-inline-start: 1.25em;
+}
+
+.body li + li {
+  margin-top: 0.3em;
+}
+
+.body strong {
+  font-weight: 650;
+}
+
+.body a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+}
+
+.body code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: var(--wash);
+  font-size: 0.9em;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.tableWrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableWrap th,
+.tableWrap td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.tableWrap tr:last-child td {
+  border-bottom: 0;
+}
+
+.tableWrap th {
+  font-weight: 600;
+  background: var(--wash);
+}
+
+/* Citation chip: the same accent square as the brand mark. */
+.cite {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  margin-inline: 0.15em;
+  padding: 0 0.3rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  vertical-align: 0.15em;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+
+.cite:hover,
+.cite:focus-visible {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.sources {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.sourcesTitle {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.sources ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sources button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.25rem;
+  padding: 0.2rem 0.55rem 0.2rem 0.3rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  text-align: start;
+}
+
+.sources button:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.sourceNumber {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 4px;
+  background: var(--accent-wash);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.meta {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.actions {
+  display: inline-flex;
+  gap: 0.15rem;
+  margin-inline-start: auto;
+}

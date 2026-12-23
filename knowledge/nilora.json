@@ -1,0 +1,694 @@
+{
+  "meta": {
+    "version": "2026.12",
+    "updated": "2026-12-23",
+    "fictional": true,
+    "notice": "Nilora Technologies is a fictional company created to demonstrate Dalil. Names, prices, phone numbers and addresses are invented."
+  },
+  "assistant": {
+    "name": "Dalil",
+    "name_ar": "دليل"
+  },
+  "company": {
+    "name": "Nilora Technologies",
+    "name_ar": "نيلورا للتقنية",
+    "short_name": "Nilora",
+    "short_name_ar": "نيلورا",
+    "tagline": "Cloud, connectivity and business software for Sudanese businesses",
+    "tagline_ar": "سحابة واتصال وبرمجيات أعمال للشركات السودانية",
+    "founded": 2019,
+    "headquarters": "Khartoum, Sudan",
+    "headquarters_ar": "الخرطوم، السودان",
+    "team_size": 85,
+    "customers": "More than 1,200 small and medium businesses",
+    "customers_ar": "أكثر من 1,200 شركة صغيرة ومتوسطة",
+    "about": "Nilora Technologies was founded in Khartoum in 2019 by three engineers who were tired of businesses paying for foreign software that did not speak Arabic or accept local payment. Today Nilora runs cloud servers, business fiber internet, a bilingual accounting app, a customer-support inbox and managed security for more than 1,200 small and medium businesses across Sudan.",
+    "about_ar": "تأسست نيلورا للتقنية في الخرطوم عام 2019 على يد ثلاثة مهندسين أرادوا للشركات السودانية بديلاً عن البرمجيات الأجنبية التي لا تدعم العربية ولا تقبل الدفع المحلي. تقدم نيلورا اليوم خوادم سحابية، وإنترنت ألياف للشركات، وتطبيق محاسبة ثنائي اللغة، وصندوق دعم للعملاء، وخدمات أمن مُدارة لأكثر من 1,200 شركة صغيرة ومتوسطة في السودان.",
+    "offices": [
+      {
+        "city": "Khartoum",
+        "city_ar": "الخرطوم",
+        "address": "Building 14, Street 41, Al-Amarat, Khartoum",
+        "address_ar": "مبنى 14، شارع 41، العمارات، الخرطوم",
+        "role": "Headquarters, sales and walk-in payments",
+        "role_ar": "المقر الرئيسي والمبيعات والدفع الحضوري"
+      },
+      {
+        "city": "Port Sudan",
+        "city_ar": "بورتسودان",
+        "address": "Second floor, Al-Souq Al-Kabir Tower, Port Sudan",
+        "address_ar": "الطابق الثاني، برج السوق الكبير، بورتسودان",
+        "role": "Network operations centre, field engineers and walk-in payments",
+        "role_ar": "مركز تشغيل الشبكة والمهندسون الميدانيون والدفع الحضوري"
+      }
+    ],
+    "contact": {
+      "website": "https://nilora.example",
+      "support_email": "support@nilora.example",
+      "sales_email": "sales@nilora.example",
+      "billing_email": "billing@nilora.example",
+      "privacy_email": "privacy@nilora.example",
+      "phone": "+249 91 555 0100",
+      "whatsapp": "+249 91 555 0101",
+      "status_page": "https://status.nilora.example",
+      "customer_portal": "https://my.nilora.example"
+    },
+    "hours": {
+      "sales": "Sunday to Thursday, 8:30 AM to 5:00 PM (Sudan time, UTC+2)",
+      "sales_ar": "من الأحد إلى الخميس، 8:30 صباحاً حتى 5:00 مساءً (بتوقيت السودان، UTC+2)",
+      "support": "Outages and urgent faults: 24/7 by phone and WhatsApp. General questions: Sunday to Thursday 8:30 AM to 5:00 PM and Saturday 9:00 AM to 1:00 PM (UTC+2).",
+      "support_ar": "الأعطال والحالات العاجلة: على مدار الساعة عبر الهاتف وواتساب. الأسئلة العامة: من الأحد إلى الخميس 8:30 صباحاً حتى 5:00 مساءً، والسبت 9:00 صباحاً حتى 1:00 ظهراً (UTC+2)."
+    }
+  },
+  "products": [
+    {
+      "id": "cloud",
+      "name": "Nilora Cloud",
+      "name_ar": "نيلورا كلاود",
+      "category": "Cloud servers and hosting",
+      "category_ar": "خوادم سحابية واستضافة",
+      "summary": "Virtual servers and managed hosting in partner data centres in Nairobi (primary) and Frankfurt (backups), managed from a bilingual control panel.",
+      "summary_ar": "خوادم افتراضية واستضافة مُدارة في مراكز بيانات شريكة في نيروبي (الأساسي) وفرانكفورت (النسخ الاحتياطية)، تُدار من لوحة تحكم بالعربية والإنجليزية.",
+      "features": [
+        "99.95% monthly uptime SLA",
+        "Daily backups kept for 14 days",
+        "Free TLS certificates and DDoS protection",
+        "Arabic and English control panel",
+        "Free website migration on Business and Scale plans"
+      ],
+      "features_ar": [
+        "اتفاقية مستوى خدمة بتوفر شهري 99.95%",
+        "نسخ احتياطي يومي يُحفظ 14 يوماً",
+        "شهادات TLS وحماية من هجمات DDoS مجاناً",
+        "لوحة تحكم بالعربية والإنجليزية",
+        "ترحيل مجاني للمواقع في خطتي الأعمال والتوسع"
+      ],
+      "plans": [
+        {
+          "name": "Starter",
+          "name_ar": "خطة البداية",
+          "price": 12,
+          "unit": "per month",
+          "unit_ar": "شهرياً",
+          "includes": [
+            "2 vCPU",
+            "4 GB RAM",
+            "80 GB NVMe storage",
+            "2 TB monthly transfer",
+            "Self-managed"
+          ],
+          "includes_ar": [
+            "معالجان افتراضيان (2 vCPU)",
+            "ذاكرة 4 غيغابايت",
+            "تخزين NVMe بسعة 80 غيغابايت",
+            "نقل بيانات 2 تيرابايت شهرياً",
+            "إدارة ذاتية"
+          ]
+        },
+        {
+          "name": "Business",
+          "name_ar": "خطة الأعمال",
+          "price": 39,
+          "unit": "per month",
+          "unit_ar": "شهرياً",
+          "includes": [
+            "4 vCPU",
+            "8 GB RAM",
+            "160 GB NVMe storage",
+            "5 TB monthly transfer",
+            "Managed OS updates and monitoring",
+            "Free migration"
+          ],
+          "includes_ar": [
+            "4 معالجات افتراضية",
+            "ذاكرة 8 غيغابايت",
+            "تخزين NVMe بسعة 160 غيغابايت",
+            "نقل بيانات 5 تيرابايت شهرياً",
+            "تحديثات النظام والمراقبة مُدارة",
+            "ترحيل مجاني"
+          ]
+        },
+        {
+          "name": "Scale",
+          "name_ar": "خطة التوسع",
+          "price": 119,
+          "unit": "per month",
+          "unit_ar": "شهرياً",
+          "includes": [
+            "8 vCPU",
+            "32 GB RAM",
+            "400 GB NVMe storage",
+            "10 TB monthly transfer",
+            "Fully managed",
+            "1-hour response for urgent tickets, 24/7",
+            "Free migration"
+          ],
+          "includes_ar": [
+            "8 معالجات افتراضية",
+            "ذاكرة 32 غيغابايت",
+            "تخزين NVMe بسعة 400 غيغابايت",
+            "نقل بيانات 10 تيرابايت شهرياً",
+            "إدارة كاملة",
+            "استجابة خلال ساعة للتذاكر العاجلة على مدار الساعة",
+            "ترحيل مجاني"
+          ]
+        }
+      ],
+      "notes": [
+        "Annual prepayment gets 2 months free (pay for 10 months, get 12).",
+        "New customers get USD 10 of free credit to try any server for up to 30 days."
+      ],
+      "notes_ar": [
+        "الدفع السنوي المسبق يمنحك شهرين مجاناً (تدفع 10 أشهر وتحصل على 12).",
+        "يحصل العملاء الجدد على رصيد مجاني بقيمة 10 دولارات لتجربة أي خادم لمدة تصل إلى 30 يوماً."
+      ]
+    },
+    {
+      "id": "fiber",
+      "name": "Nilora Fiber",
+      "name_ar": "نيلورا فايبر",
+      "category": "Business fiber internet",
+      "category_ar": "إنترنت ألياف للشركات",
+      "summary": "Dedicated business fiber internet in Khartoum, Omdurman, Bahri and Port Sudan, with unlimited data and optional 4G failover.",
+      "summary_ar": "إنترنت ألياف مخصص للشركات في الخرطوم وأم درمان وبحري وبورتسودان، ببيانات غير محدودة وخيار اتصال احتياطي عبر 4G.",
+      "features": [
+        "Unlimited data, no fair-use cap",
+        "99.5% monthly availability target",
+        "Fault repair target: 8 hours in Khartoum state, 12 hours in Port Sudan",
+        "Optional 4G failover router: USD 15 per month",
+        "Single static IP add-on: USD 10 per month (included on Fiber 1G)"
+      ],
+      "features_ar": [
+        "بيانات غير محدودة دون سقف للاستخدام العادل",
+        "هدف توفر شهري 99.5%",
+        "هدف إصلاح الأعطال: 8 ساعات في ولاية الخرطوم و12 ساعة في بورتسودان",
+        "راوتر 4G احتياطي اختياري بـ15 دولاراً شهرياً",
+        "عنوان IP ثابت إضافي بـ10 دولارات شهرياً (مشمول في خطة فايبر 1 غيغابت)"
+      ],
+      "plans": [
+        {
+          "name": "Fiber 100",
+          "name_ar": "خطة فايبر 100",
+          "price": 45,
+          "unit": "per month",
+          "unit_ar": "شهرياً",
+          "includes": [
+            "100 Mbps download / 50 Mbps upload",
+            "Installation fee USD 60",
+            "No minimum term"
+          ],
+          "includes_ar": [
+            "تنزيل 100 ميغابت/ث ورفع 50 ميغابت/ث",
+            "رسوم تركيب 60 دولاراً",
+            "بلا حد أدنى لمدة الاشتراك"
+          ]
+        },
+        {
+          "name": "Fiber 300",
+          "name_ar": "خطة فايبر 300",
+          "price": 95,
+          "unit": "per month",
+          "unit_ar": "شهرياً",
+          "includes": [
+            "300 Mbps download / 150 Mbps upload",
+            "Installation fee USD 60",
+            "No minimum term"
+          ],
+          "includes_ar": [
+            "تنزيل 300 ميغابت/ث ورفع 150 ميغابت/ث",
+            "رسوم تركيب 60 دولاراً",
+            "بلا حد أدنى لمدة الاشتراك"
+          ]
+        },
+        {
+          "name": "Fiber 1G",
+          "name_ar": "خطة فايبر 1 غيغابت",
+          "price": 240,
+          "unit": "per month",
+          "unit_ar": "شهرياً",
+          "includes": [
+            "1 Gbps download / 500 Mbps upload",
+            "Block of 8 static IPs (/29)",
+            "Free installation",
+            "12-month minimum term"
+          ],
+          "includes_ar": [
+            "تنزيل 1 غيغابت/ث ورفع 500 ميغابت/ث",
+            "مجموعة من 8 عناوين IP ثابتة (/29)",
+            "تركيب مجاني",
+            "حد أدنى للاشتراك 12 شهراً"
+          ]
+        }
+      ],
+      "notes": [
+        "Installation takes 3 to 7 business days after a free site survey.",
+        "Coverage is checked by address: send your location on WhatsApp or use the coverage map in the customer portal.",
+        "Leaving Fiber 1G before 12 months costs a USD 300 installation subsidy, reduced by USD 25 for each month already served."
+      ],
+      "notes_ar": [
+        "يستغرق التركيب من 3 إلى 7 أيام عمل بعد مسح مجاني للموقع.",
+        "تُفحص التغطية حسب العنوان: أرسل موقعك عبر واتساب أو استخدم خريطة التغطية في بوابة العملاء.",
+        "إلغاء خطة فايبر 1 غيغابت قبل 12 شهراً يكلّف 300 دولار مقابل دعم التركيب، تنخفض 25 دولاراً عن كل شهر مضى."
+      ]
+    },
+    {
+      "id": "books",
+      "name": "Nilora Books",
+      "name_ar": "نيلورا بوكس",
+      "category": "Accounting and invoicing",
+      "category_ar": "المحاسبة والفوترة",
+      "summary": "Bilingual accounting and invoicing app for small businesses, with SDG and USD side by side and a mobile app that works offline.",
+      "summary_ar": "تطبيق محاسبة وفوترة ثنائي اللغة للشركات الصغيرة، يدعم الجنيه السوداني والدولار معاً، مع تطبيق جوال يعمل دون اتصال.",
+      "features": [
+        "Arabic and English invoices with your logo",
+        "SDG and USD with a daily exchange rate you can override",
+        "Inventory, expenses and bank reconciliation",
+        "Mobile app that works offline and syncs later",
+        "Export to Excel and PDF"
+      ],
+      "features_ar": [
+        "فواتير بالعربية والإنجليزية تحمل شعارك",
+        "الجنيه السوداني والدولار بسعر صرف يومي يمكنك تعديله",
+        "المخزون والمصروفات ومطابقة الحسابات البنكية",
+        "تطبيق جوال يعمل دون اتصال ويزامن لاحقاً",
+        "تصدير إلى Excel وPDF"
+      ],
+      "plans": [
+        {
+          "name": "Free",
+          "name_ar": "الخطة المجانية",
+          "price": 0,
+          "unit": "forever",
+          "unit_ar": "مجاناً دائماً",
+          "includes": [
+            "1 user",
+            "Up to 20 invoices per month",
+            "Expenses and basic reports"
+          ],
+          "includes_ar": [
+            "مستخدم واحد",
+            "حتى 20 فاتورة شهرياً",
+            "المصروفات والتقارير الأساسية"
+          ]
+        },
+        {
+          "name": "Pro",
+          "name_ar": "خطة برو",
+          "price": 15,
+          "unit": "per user per month",
+          "unit_ar": "لكل مستخدم شهرياً",
+          "includes": [
+            "Unlimited invoices",
+            "Inventory",
+            "Multi-currency",
+            "Bank reconciliation",
+            "Email support"
+          ],
+          "includes_ar": [
+            "فواتير غير محدودة",
+            "إدارة المخزون",
+            "تعدد العملات",
+            "مطابقة الحسابات البنكية",
+            "دعم عبر البريد الإلكتروني"
+          ]
+        },
+        {
+          "name": "Business",
+          "name_ar": "خطة الأعمال",
+          "price": 29,
+          "unit": "per user per month",
+          "unit_ar": "لكل مستخدم شهرياً",
+          "includes": [
+            "Everything in Pro",
+            "Multiple branches",
+            "Payroll",
+            "Approval workflows",
+            "API access",
+            "Priority support"
+          ],
+          "includes_ar": [
+            "كل ما في خطة برو",
+            "تعدد الفروع",
+            "الرواتب",
+            "مسارات الموافقة",
+            "الوصول عبر API",
+            "دعم ذو أولوية"
+          ]
+        }
+      ],
+      "notes": [
+        "Pro can be tried free for 14 days, no card required.",
+        "Data can be imported from Excel or from QuickBooks and Wave exports."
+      ],
+      "notes_ar": [
+        "يمكن تجربة خطة برو مجاناً لمدة 14 يوماً دون بطاقة.",
+        "يمكن استيراد البيانات من Excel أو من ملفات تصدير QuickBooks وWave."
+      ]
+    },
+    {
+      "id": "desk",
+      "name": "Nilora Desk",
+      "name_ar": "نيلورا ديسك",
+      "category": "Customer support inbox",
+      "category_ar": "صندوق دعم العملاء",
+      "summary": "One shared inbox for WhatsApp Business, email and website chat, so a support team can answer customers without missing messages.",
+      "summary_ar": "صندوق وارد مشترك يجمع واتساب للأعمال والبريد الإلكتروني ودردشة الموقع، ليرد فريق الدعم على العملاء دون أن تضيع رسالة.",
+      "features": [
+        "WhatsApp Business, email and web chat in one inbox",
+        "Assignment, internal notes and canned replies",
+        "Reports on response time and customer satisfaction",
+        "Arabic and English interface"
+      ],
+      "features_ar": [
+        "واتساب للأعمال والبريد الإلكتروني ودردشة الموقع في صندوق وارد واحد",
+        "توزيع المحادثات والملاحظات الداخلية والردود الجاهزة",
+        "تقارير عن زمن الاستجابة ورضا العملاء",
+        "واجهة بالعربية والإنجليزية"
+      ],
+      "plans": [
+        {
+          "name": "Team",
+          "name_ar": "خطة الفريق",
+          "price": 19,
+          "unit": "per agent per month",
+          "unit_ar": "لكل موظف دعم شهرياً",
+          "includes": [
+            "Up to 5 agents",
+            "All channels",
+            "Canned replies",
+            "Basic reports"
+          ],
+          "includes_ar": [
+            "حتى 5 موظفي دعم",
+            "جميع القنوات",
+            "ردود جاهزة",
+            "تقارير أساسية"
+          ]
+        },
+        {
+          "name": "Growth",
+          "name_ar": "خطة النمو",
+          "price": 35,
+          "unit": "per agent per month",
+          "unit_ar": "لكل موظف دعم شهرياً",
+          "includes": [
+            "Unlimited agents",
+            "Automation rules",
+            "SLA timers",
+            "Advanced reports",
+            "AI reply suggestions add-on available for USD 49 per month"
+          ],
+          "includes_ar": [
+            "عدد غير محدود من موظفي الدعم",
+            "قواعد أتمتة",
+            "مؤقتات مستوى الخدمة",
+            "تقارير متقدمة",
+            "إضافة اقتراح الردود بالذكاء الاصطناعي متاحة بـ49 دولاراً شهرياً"
+          ]
+        }
+      ],
+      "notes": [
+        "Free 14-day trial of Growth, no card required.",
+        "WhatsApp message fees charged by Meta are passed through at cost."
+      ],
+      "notes_ar": [
+        "تجربة مجانية لخطة النمو لمدة 14 يوماً دون بطاقة.",
+        "رسوم رسائل واتساب التي تفرضها Meta تُحمَّل بسعر التكلفة دون زيادة."
+      ]
+    },
+    {
+      "id": "shield",
+      "name": "Nilora Shield",
+      "name_ar": "نيلورا شيلد",
+      "category": "Managed backup and security",
+      "category_ar": "نسخ احتياطي وأمن مُدار",
+      "summary": "Managed endpoint protection, patching and server backups, run by Nilora's security team.",
+      "summary_ar": "حماية مُدارة للأجهزة وتحديثات أمنية ونسخ احتياطي للخوادم، يتولاها فريق الأمن في نيلورا.",
+      "features": [
+        "Antivirus and endpoint protection with central dashboard",
+        "Automatic Windows and macOS patching",
+        "Encrypted off-site server backups kept for 90 days",
+        "Monthly security report"
+      ],
+      "features_ar": [
+        "مضاد فيروسات وحماية للأجهزة مع لوحة تحكم مركزية",
+        "تحديثات تلقائية لويندوز وماك",
+        "نسخ احتياطي مشفّر للخوادم خارج الموقع يُحفظ 90 يوماً",
+        "تقرير أمني شهري"
+      ],
+      "plans": [
+        {
+          "name": "Endpoint",
+          "name_ar": "خطة حماية الأجهزة",
+          "price": 6,
+          "unit": "per device per month",
+          "unit_ar": "لكل جهاز شهرياً",
+          "includes": [
+            "Endpoint protection",
+            "Patching",
+            "Monthly report"
+          ],
+          "includes_ar": [
+            "حماية الأجهزة الطرفية",
+            "تحديثات أمنية تلقائية",
+            "تقرير شهري"
+          ]
+        },
+        {
+          "name": "Server Backup",
+          "name_ar": "خطة النسخ الاحتياطي للخوادم",
+          "price": 25,
+          "unit": "per server per month",
+          "unit_ar": "لكل خادم شهرياً",
+          "includes": [
+            "Daily encrypted backups",
+            "90-day retention",
+            "Quarterly restore test"
+          ],
+          "includes_ar": [
+            "نسخ احتياطي يومي مشفّر",
+            "الاحتفاظ بالنسخ 90 يوماً",
+            "اختبار استعادة كل ربع سنة"
+          ]
+        },
+        {
+          "name": "Security Audit",
+          "name_ar": "التدقيق الأمني",
+          "price": 1200,
+          "unit": "one-off, starting price",
+          "unit_ar": "لمرة واحدة، سعر ابتدائي",
+          "includes": [
+            "External and internal network review",
+            "Written report with fixes",
+            "Follow-up call"
+          ],
+          "includes_ar": [
+            "مراجعة الشبكة الخارجية والداخلية",
+            "تقرير مكتوب بالإصلاحات المقترحة",
+            "مكالمة متابعة"
+          ]
+        }
+      ],
+      "notes": [
+        "Shield requires a minimum of 5 devices for the Endpoint plan."
+      ],
+      "notes_ar": [
+        "تتطلب خطة حماية الأجهزة 5 أجهزة على الأقل."
+      ]
+    }
+  ],
+  "policies": [
+    {
+      "id": "billing",
+      "title": "Billing and payment",
+      "title_ar": "الفوترة والدفع",
+      "points": [
+        "Prices are listed in US dollars and exclude any applicable taxes.",
+        "Customers in Sudan can pay in Sudanese pounds (SDG) at Nilora's published exchange rate on the invoice date.",
+        "Accepted methods: local bank transfer in SDG or USD, Visa and Mastercard, and cash at the Khartoum and Port Sudan offices.",
+        "Invoices are issued on the 1st of each month and are due within 7 days.",
+        "Services are suspended if an invoice is 15 days overdue, and restored within 2 hours of payment.",
+        "Paying annually gets 2 months free on Cloud, Books and Desk."
+      ],
+      "points_ar": [
+        "الأسعار بالدولار الأمريكي ولا تشمل أي ضرائب مطبقة.",
+        "يمكن للعملاء داخل السودان الدفع بالجنيه السوداني بسعر الصرف الذي تعلنه نيلورا في تاريخ الفاتورة.",
+        "طرق الدفع: تحويل بنكي محلي بالجنيه أو الدولار، وبطاقات فيزا وماستركارد، والدفع النقدي في مكتبي الخرطوم وبورتسودان.",
+        "تصدر الفواتير في اليوم الأول من كل شهر وتستحق خلال 7 أيام.",
+        "تُعلّق الخدمة إذا تأخر سداد الفاتورة 15 يوماً، وتعود خلال ساعتين من الدفع.",
+        "الدفع السنوي يمنحك شهرين مجاناً على كلاود وبوكس وديسك."
+      ]
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "title_ar": "الاسترداد",
+      "points": [
+        "Cloud, Books and Desk have a 14-day money-back guarantee on the first payment.",
+        "Fiber installation fees are not refundable once the line is installed.",
+        "One-off services such as security audits are not refundable after work has started.",
+        "Approved refunds are paid to the original payment method within 10 business days."
+      ],
+      "points_ar": [
+        "كلاود وبوكس وديسك مشمولة بضمان استرداد المبلغ خلال 14 يوماً من أول دفعة.",
+        "رسوم تركيب الألياف غير قابلة للاسترداد بعد تركيب الخط.",
+        "الخدمات التي تُنفذ مرة واحدة، مثل التدقيق الأمني، غير قابلة للاسترداد بعد بدء العمل.",
+        "يُعاد المبلغ المعتمد إلى وسيلة الدفع الأصلية خلال 10 أيام عمل."
+      ]
+    },
+    {
+      "id": "cancellation",
+      "title": "Contracts, upgrades and cancellation",
+      "title_ar": "العقود والترقية والإلغاء",
+      "points": [
+        "Monthly plans have no minimum term except Fiber 1G, which has a 12-month minimum.",
+        "Upgrades apply immediately and are charged pro rata. Downgrades apply from the next billing cycle.",
+        "You can cancel from the customer portal or by emailing support. Cancellation takes effect at the end of the current billing period.",
+        "After cancellation your data stays available for export for 30 days, then it is deleted. Backups are deleted after 90 days."
+      ],
+      "points_ar": [
+        "لا يوجد حد أدنى لمدة الاشتراك في الخطط الشهرية، باستثناء فايبر 1 غيغابت التي تتطلب 12 شهراً كحد أدنى.",
+        "الترقية تسري فوراً وتُحسب بالتناسب، والتخفيض يسري من دورة الفوترة التالية.",
+        "يمكنك الإلغاء من بوابة العملاء أو بمراسلة الدعم، ويسري الإلغاء في نهاية فترة الفوترة الحالية.",
+        "بعد الإلغاء تبقى بياناتك متاحة للتصدير 30 يوماً ثم تُحذف، وتُحذف النسخ الاحتياطية بعد 90 يوماً."
+      ]
+    },
+    {
+      "id": "sla",
+      "title": "Service levels and credits",
+      "title_ar": "مستوى الخدمة والتعويضات",
+      "points": [
+        "Uptime targets: Cloud 99.95% per month, Fiber 99.5% per month, Books and Desk 99.9% per month.",
+        "If a target is missed you receive a credit on the next invoice: 10% of the monthly fee below target, 25% below 99%, 50% below 95%.",
+        "Support first-response times: Free and Starter plans next business day; Business, Pro, Growth and Fiber 4 business hours; Scale and Fiber 1G 1 hour, 24/7, for urgent faults.",
+        "Live service status is published at https://status.nilora.example."
+      ],
+      "points_ar": [
+        "أهداف التشغيل: كلاود 99.95% شهرياً، فايبر 99.5% شهرياً، بوكس وديسك 99.9% شهرياً.",
+        "إذا لم يتحقق الهدف تحصل على رصيد في الفاتورة التالية: 10% من الرسوم الشهرية عند النزول عن الهدف، و25% تحت 99%، و50% تحت 95%.",
+        "زمن أول رد من الدعم: الخطة المجانية وخطة البداية في يوم العمل التالي، وخطط الأعمال وبرو والنمو وفايبر خلال 4 ساعات عمل، وخطة التوسع وفايبر 1 غيغابت خلال ساعة على مدار الساعة للأعطال العاجلة.",
+        "حالة الخدمات المباشرة منشورة على https://status.nilora.example."
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Privacy and data location",
+      "title_ar": "الخصوصية وموقع البيانات",
+      "points": [
+        "Customer data is stored in partner data centres in Nairobi, Kenya, with encrypted backups in Frankfurt, Germany.",
+        "Data is encrypted in transit (TLS 1.2 or newer) and at rest (AES-256).",
+        "Nilora does not sell customer data or share it for advertising.",
+        "Staff access to customer systems is limited to support cases and is logged.",
+        "Data export and deletion requests go to privacy@nilora.example and are answered within 7 days."
+      ],
+      "points_ar": [
+        "تُخزن بيانات العملاء في مراكز بيانات شريكة في نيروبي بكينيا، مع نسخ احتياطية مشفرة في فرانكفورت بألمانيا.",
+        "البيانات مشفرة أثناء النقل (TLS 1.2 أو أحدث) وأثناء التخزين (AES-256).",
+        "نيلورا لا تبيع بيانات العملاء ولا تشاركها لأغراض إعلانية.",
+        "وصول الموظفين إلى أنظمة العملاء يقتصر على حالات الدعم ويُسجَّل.",
+        "طلبات تصدير البيانات أو حذفها تُرسل إلى privacy@nilora.example ويُرد عليها خلال 7 أيام."
+      ]
+    },
+    {
+      "id": "discounts",
+      "title": "Discounts and programmes",
+      "title_ar": "الخصومات والبرامج",
+      "points": [
+        "Registered NGOs, schools and universities get 25% off Cloud and Books.",
+        "Nilora Launch: startups younger than 2 years get 50% off Cloud Starter or Business for the first 6 months.",
+        "Discounts do not stack. Apply by emailing sales@nilora.example with your registration documents."
+      ],
+      "points_ar": [
+        "المنظمات غير الربحية المسجلة والمدارس والجامعات تحصل على خصم 25% على كلاود وبوكس.",
+        "برنامج نيلورا لانش: الشركات الناشئة التي عمرها أقل من سنتين تحصل على خصم 50% على خطة البداية أو خطة الأعمال في كلاود لأول 6 أشهر.",
+        "لا يمكن الجمع بين خصمين. للتقديم راسل sales@nilora.example مع مستندات التسجيل."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "id": "trial",
+      "q": "Do you offer a free trial?",
+      "q_ar": "هل توجد فترة تجربة مجانية؟",
+      "a": "Yes. Books Pro and Desk Growth have a free 14-day trial with no card required, and new Cloud customers get USD 10 of free credit for up to 30 days. Books also has a free plan for one user and up to 20 invoices a month.",
+      "a_ar": "نعم. خطة برو في بوكس وخطة النمو في ديسك متاحتان للتجربة مجاناً لمدة 14 يوماً دون بطاقة، وعملاء كلاود الجدد يحصلون على رصيد مجاني بقيمة 10 دولارات لمدة تصل إلى 30 يوماً. كما يوجد في بوكس خطة مجانية لمستخدم واحد وحتى 20 فاتورة شهرياً."
+    },
+    {
+      "id": "pay-sdg",
+      "q": "Can I pay in Sudanese pounds?",
+      "q_ar": "هل يمكنني الدفع بالجنيه السوداني؟",
+      "a": "Yes. Prices are listed in USD, but customers in Sudan can pay in SDG at Nilora's published exchange rate on the invoice date, by local bank transfer or in cash at the Khartoum and Port Sudan offices.",
+      "a_ar": "نعم. الأسعار معروضة بالدولار، لكن يمكن للعملاء داخل السودان الدفع بالجنيه بسعر الصرف المعلن في تاريخ الفاتورة، عبر التحويل البنكي المحلي أو نقداً في مكتبي الخرطوم وبورتسودان."
+    },
+    {
+      "id": "coverage",
+      "q": "Is Nilora Fiber available at my address?",
+      "q_ar": "هل خدمة نيلورا فايبر متوفرة في منطقتي؟",
+      "a": "Fiber currently covers parts of Khartoum, Omdurman, Bahri and Port Sudan. Send your location on WhatsApp to +249 91 555 0101 or use the coverage map in the customer portal, and the team will confirm and book a free site survey.",
+      "a_ar": "تغطي الألياف حالياً أجزاء من الخرطوم وأم درمان وبحري وبورتسودان. أرسل موقعك عبر واتساب على الرقم ‎+249 91 555 0101 أو استخدم خريطة التغطية في بوابة العملاء، وسيؤكد الفريق التغطية ويحجز لك مسحاً مجانياً للموقع."
+    },
+    {
+      "id": "install-time",
+      "q": "How long does fiber installation take?",
+      "q_ar": "كم يستغرق تركيب الألياف؟",
+      "a": "Installation takes 3 to 7 business days after the free site survey. The installation fee is USD 60 for Fiber 100 and Fiber 300 and free for Fiber 1G.",
+      "a_ar": "يستغرق التركيب من 3 إلى 7 أيام عمل بعد المسح المجاني للموقع. رسوم التركيب 60 دولاراً لفايبر 100 وفايبر 300، ومجانية لفايبر 1 غيغابت."
+    },
+    {
+      "id": "outage",
+      "q": "My service is down. What should I do?",
+      "q_ar": "الخدمة متوقفة عندي، ماذا أفعل؟",
+      "a": "First check https://status.nilora.example for a known incident. If nothing is listed, call +249 91 555 0100 or message +249 91 555 0101 on WhatsApp; urgent faults are handled 24/7. Have your account number ready.",
+      "a_ar": "تحقق أولاً من https://status.nilora.example لمعرفة إن كان هناك عطل معروف. إن لم يوجد، اتصل على ‎+249 91 555 0100 أو راسلنا عبر واتساب على ‎+249 91 555 0101، فالأعطال العاجلة تُعالج على مدار الساعة. جهّز رقم حسابك."
+    },
+    {
+      "id": "migration",
+      "q": "Can you move my existing website to Nilora Cloud?",
+      "q_ar": "هل يمكنكم نقل موقعي الحالي إلى نيلورا كلاود؟",
+      "a": "Yes. Migration is free on the Business and Scale plans. The team copies your site, tests it and switches DNS with you, usually within 2 business days.",
+      "a_ar": "نعم. النقل مجاني في خطتي الأعمال والتوسع. يقوم الفريق بنسخ موقعك واختباره ثم تحويل الـ DNS بالتنسيق معك، وعادة يتم ذلك خلال يومي عمل."
+    },
+    {
+      "id": "static-ip",
+      "q": "Do you provide a static IP?",
+      "q_ar": "هل توفرون عنوان IP ثابت؟",
+      "a": "Fiber 1G includes a block of 8 static IPs (/29). On Fiber 100 and Fiber 300 a single static IP costs USD 10 per month.",
+      "a_ar": "خطة فايبر 1 غيغابت تشمل مجموعة من 8 عناوين IP ثابتة (/29). وفي فايبر 100 وفايبر 300 يكلف عنوان IP ثابت واحد 10 دولارات شهرياً."
+    },
+    {
+      "id": "data-location",
+      "q": "Where is my data stored?",
+      "q_ar": "أين تُخزن بياناتي؟",
+      "a": "In partner data centres in Nairobi, Kenya, with encrypted backups in Frankfurt, Germany. Data is encrypted in transit and at rest, and Nilora never sells it.",
+      "a_ar": "في مراكز بيانات شريكة في نيروبي بكينيا، مع نسخ احتياطية مشفرة في فرانكفورت بألمانيا. البيانات مشفرة أثناء النقل والتخزين، ونيلورا لا تبيعها أبداً."
+    },
+    {
+      "id": "change-plan",
+      "q": "Can I upgrade or downgrade my plan?",
+      "q_ar": "هل يمكنني ترقية خطتي أو تخفيضها؟",
+      "a": "Yes, at any time from the customer portal. Upgrades apply immediately and are charged pro rata; downgrades apply from your next billing cycle.",
+      "a_ar": "نعم، في أي وقت من بوابة العملاء. الترقية تسري فوراً وتُحسب بالتناسب، والتخفيض يسري من دورة الفوترة التالية."
+    },
+    {
+      "id": "custom-dev",
+      "q": "Do you build custom software?",
+      "q_ar": "هل تطورون برمجيات خاصة حسب الطلب؟",
+      "a": "No. Nilora does not take custom development projects. The team does offer setup and integration services for its own products, starting from USD 400; contact sales@nilora.example for a quote.",
+      "a_ar": "لا، نيلورا لا تنفذ مشاريع تطوير خاصة. لكن الفريق يقدم خدمات الإعداد والربط لمنتجاته بدءاً من 400 دولار؛ راسل sales@nilora.example لطلب عرض سعر."
+    },
+    {
+      "id": "books-import",
+      "q": "Can I move my accounts from Excel or another app into Nilora Books?",
+      "q_ar": "هل يمكنني نقل حساباتي من إكسل أو من برنامج آخر إلى نيلورا بوكس؟",
+      "a": "Yes. Books imports customers, products and opening balances from Excel, and from QuickBooks and Wave export files. The import wizard is in Settings, and support can review your file before you import it.",
+      "a_ar": "نعم. يستورد بوكس العملاء والمنتجات والأرصدة الافتتاحية من ملفات إكسل، ومن ملفات التصدير في QuickBooks وWave. معالج الاستيراد موجود في الإعدادات، ويمكن لفريق الدعم مراجعة ملفك قبل الاستيراد."
+    },
+    {
+      "id": "about-assistant",
+      "q": "Who am I talking to?",
+      "q_ar": "مع من أتحدث؟",
+      "a": "You are talking to Dalil, an AI assistant that answers from Nilora's published information. It can make mistakes and cannot see your account, so for billing details or account changes contact support@nilora.example or +249 91 555 0100.",
+      "a_ar": "أنت تتحدث مع دليل، مساعد ذكي يجيب من المعلومات المنشورة لنيلورا. قد يخطئ أحياناً ولا يستطيع الاطلاع على حسابك، لذلك لتفاصيل الفواتير أو تعديل الحساب تواصل مع support@nilora.example أو ‎+249 91 555 0100."
+    }
+  ]
+}

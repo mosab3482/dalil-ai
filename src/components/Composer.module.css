@@ -1,0 +1,84 @@
+.form {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  padding-inline-start: 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--surface);
+  transition: border-color 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.field textarea {
+  flex: 1;
+  min-height: 2.5rem;
+  max-height: 220px;
+  padding: 0.45rem 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  resize: none;
+  line-height: 1.5;
+}
+
+.action {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background-color 160ms var(--ease), opacity 160ms var(--ease);
+}
+
+.action[data-primary] {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.action:disabled {
+  opacity: 0.35;
+}
+
+.action:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+@media (pointer: coarse) {
+  .action {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.hint {
+  min-height: 1.25rem;
+  padding-inline: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.hint [data-warn] {
+  color: var(--danger);
+}
+
+@media (pointer: coarse) {
+  .keys {
+    visibility: hidden;
+  }
+}

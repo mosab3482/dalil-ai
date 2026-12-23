@@ -1,0 +1,93 @@
+.dialog {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.35);
+}
+
+.dialog::backdrop {
+  background: rgb(10 12 11 / 0.45);
+}
+
+.dialog[open] {
+  animation: rise 200ms var(--ease);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.inner {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  color: var(--ink-2);
+}
+
+.inner > a {
+  justify-self: start;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-inline-end: -0.6rem;
+}
+
+.head h2 {
+  font-size: 1.25rem;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.steps {
+  display: grid;
+  gap: 0.6rem;
+  padding-inline-start: 1.3rem;
+}
+
+.steps li::marker {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.note {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--wash);
+  font-size: 0.9375rem;
+}
+
+.stack {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.stack h3 {
+  margin: 0 0 0.35rem;
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.stack ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stack li + li::before {
+  content: "·";
+  padding-inline: 0.5rem;
+}

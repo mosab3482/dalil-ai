@@ -1,34 +1,46 @@
 {
-  "name": "thromind_ai",
-  "version": "0.1.0",
+  "name": "dalil-ai",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "description": "Dalil: a bilingual (Arabic/English) customer-support assistant that answers only from a company knowledge base, cites its sources and fails over between free LLM providers.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "seed": "ts-node scripts/loadDb.ts",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "eval": "vitest run golden --mode eval --silent=false"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^3.0.53",
-    "@ai-sdk/ui-utils": "^1.2.11",
-    "@datastax/astra-db-ts": "^1.1.0",
-    "ai": "^3.4.33",
-    "dotenv": "^16.4.5",
-    "langchain": "^0.1.36",
-    "next": "16.2.4",
-    "openai": "^4.2.3",
-    "puppeteer": "^19.11.1",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "ts-node": "^10.9.2"
+    "@ai-sdk/google": "^4.0.148",
+    "@ai-sdk/groq": "^4.0.101",
+    "@ai-sdk/provider": "^4.0.43",
+    "@ai-sdk/react": "^4.0.214",
+    "ai": "^7.1.18",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.4",
-    "typescript": "^5"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
   }
 }
