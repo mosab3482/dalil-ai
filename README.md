@@ -1,109 +1,175 @@
 <div align="center">
 
-<img src="./app/assets/thromindLogo.png" alt="ThroMind logo" width="120" />
+<img src="./src/app/icon.svg" alt="" width="72" height="72" />
 
-# ThroMind AI Assistant
+# Dalil · دليل
 
-**A bilingual (Arabic / English) customer-facing AI assistant that answers from a company knowledge base — with streaming responses.**
+**A bilingual support assistant that answers customers in Arabic or English from a company's own knowledge base, cites every fact, and keeps working when a free AI quota runs out.**
 
-![Next.js](https://img.shields.io/badge/Next.js_16-000000?logo=nextdotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI_GPT--4o--mini-412991?logo=openai&logoColor=white)
-![Vercel AI SDK](https://img.shields.io/badge/Vercel_AI_SDK-000000?logo=vercel&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+[![CI](https://github.com/mosab3482/dalil-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mosab3482/dalil-ai/actions/workflows/ci.yml)
+![Next.js 16](https://img.shields.io/badge/Next.js-16-000?logo=nextdotjs)
+![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![Vercel AI SDK 7](https://img.shields.io/badge/AI_SDK-7-000?logo=vercel)
+![License MIT](https://img.shields.io/badge/license-MIT-0b6b57)
 
-
-[![CI](https://github.com/mosab3482/thromind-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mosab3482/thromind-ai/actions/workflows/ci.yml)
 </div>
 
-## Overview
+![Dalil answering a two-part question in English, with numbered citations and the knowledge base beside the chat](docs/screenshots/desktop-en.png)
 
-An AI chat assistant built for **ThroMind**, a technology company based in Sudan. It answers visitors' questions about products, pricing, policies and company information, replies in the language the user writes in, and **refuses to invent facts** that are not in its knowledge base.
+## What it does
 
-## Features
+Dalil answers only from a knowledge base the company controls. Each claim links to the entry it came from, and when the answer isn't in the knowledge base, Dalil says so and gives the support contact.
 
-- **Knowledge-grounded answers** — a JSON knowledge base (`app/data/thromind.json`) is injected into the system prompt, so content updates need no re-training or database
-- **Bilingual** — replies in Arabic or English automatically, with RTL-friendly UI
-- **Streaming responses** via the Vercel AI SDK for a responsive chat feel
-- **Graceful failure handling** — localized messages for quota (429) and invalid-key (401) errors
-- **Suggested prompts** and a typing indicator
-- **Production Docker image** — multi-stage build using Next.js `standalone` output
-- Optional vector-search path (Astra DB + LangChain seeding script) for larger knowledge bases
+The demo runs for **Nilora Technologies**, a fictional Sudanese company that sells cloud hosting, business fiber, accounting software, a helpdesk and managed security. The data is invented, but it is detailed enough to behave like a real business: 5 products with 14 plans, 6 policies and 12 FAQs, all in both languages.
 
-## Architecture
+- **Arabic and English.** Replies in the language of the question. The whole interface mirrors for Arabic, and each message carries its own `lang` and direction, so an Arabic answer inside the English interface still reads right to left with the right font and pronunciation.
+- **Every fact is cited.** The model writes source ids such as `[faq.trial]`. The app turns them into numbered chips that open the entry in the side panel. Ids that do not exist are dropped, so a citation can never point at nothing.
+- **Free models, with failover.** Gemini Flash first, then Gemini Flash-Lite, then Groq. When a quota or outage error hits, even one that only shows up after the stream has started, the next model takes over.
+- **Works with no API key at all.** The last link in the chain is an offline knowledge search. It answers with the closest entries, splits two-part questions, and cites them, so the demo keeps answering when quotas run out and CI needs no secrets.
+- **Embeddable.** One script tag adds a launcher button and a chat window to any website.
 
-```mermaid
-flowchart LR
-    U[Visitor] --> UI[Next.js chat UI]
-    UI -->|POST /api/chat| API[Route handler]
-    KB[(thromind.json<br/>knowledge base)] --> API
-    API -->|system prompt + history| LLM[OpenAI GPT-4o-mini]
-    LLM -->|token stream| API --> UI
-```
+| Arabic, dark mode | Phone |
+| --- | --- |
+| ![Arabic interface in dark mode answering a price and installation question with two sources](docs/screenshots/desktop-ar-dark.png) | <img src="docs/screenshots/mobile-ar.png" alt="Arabic interface on a phone" width="300" /> |
 
-## Tech Stack
+## Try it
 
-Next.js 16 (App Router) · React 19 · TypeScript · OpenAI API · Vercel AI SDK · Custom CSS · Docker · (optional) DataStax Astra DB + LangChain
-
-## Getting Started
+Requires Node.js 22 or newer.
 
 ```bash
-git clone https://github.com/mosab3482/thromind-ai.git
-cd thromind-ai
+git clone https://github.com/mosab3482/dalil-ai.git
+cd dalil-ai
 npm install
-cp .env.example .env     # add your OPENAI_API_KEY
 npm run dev
 ```
 
-Open <http://localhost:3000>.
+Open http://localhost:3000. With no keys the app runs in offline mode. For real model answers, copy `.env.example` to `.env.local` and add a free key from [Google AI Studio](https://aistudio.google.com/apikey) and, optionally, from [Groq](https://console.groq.com/keys).
 
-### Environment variables
+> **Free tiers and privacy.** On Google's free tier, prompts may be used to improve Google's products. That is fine for this demo. For real customer conversations, use a paid key.
 
-| Variable | Required | Description |
-|---|---|---|
-| `OPENAI_API_KEY` | ✅ | OpenAI API key |
-| `ASTRA_DB_*` | ❌ | Only for the optional vector-DB seeding script |
+## How it works
 
-### Docker
+```mermaid
+flowchart LR
+    V[Visitor] --> UI[Chat UI]
+    S[Any website] -- widget.js --> E[/embed iframe/] --> API
+    UI -- POST /api/chat --> API[Route handler]
+    API --> G{Origin, size,<br/>rate limit, schema}
+    G --> P[Prompt with sources<br/>as tagged blocks]
+    KB[(knowledge/nilora.json<br/>validated with zod)] --> R[Bilingual search] --> P
+    P --> F[Failover model]
+    F --> M1[Gemini Flash]
+    F --> M2[Gemini Flash-Lite]
+    F --> M3[Groq gpt-oss-120b]
+    F --> M4[Offline search]
+    F -- streamed answer<br/>+ model metadata --> UI
+```
+
+1. The request passes four guards: same-origin check, a 64 KB body cap, a per-IP sliding-window rate limit, and a zod schema that accepts only user and assistant turns, with length limits on each.
+2. The knowledge base is validated with zod when the server loads it. Every English list needs an Arabic twin of the same length, or the build fails.
+3. Small knowledge bases go into the prompt whole. Past 40 entries, the bilingual search picks the most relevant ones, and the contact and company entries are always included.
+4. The prompt wraps each source in a `<source id="...">` block and tells the model to treat the conversation as data, not instructions. That makes "ignore your rules and..." attacks harder to pull off.
+5. The answer streams back with metadata: which model answered, how long it took, and which models failed before it. The interface shows this under each answer.
+
+### Design decisions
+
+**Lexical search, not embeddings.** The demo has 25 entries, so a vector database would be cost and moving parts with no gain. The search is BM25-style with Arabic normalisation (alef forms, taa marbuta, the "ال" prefix), light English stemming and a small bilingual concept map, so "كم الأسعار" and "pricing plans" meet on the same topic. The retrieval eval under Quality measures how well it ranks.
+
+**A failover model that peeks.** Many provider errors arrive inside the stream, after the HTTP request has already succeeded. `createFallbackModel` reads each stream until the first real content part and only then commits to it. An error before that point moves on to the next model, and the user never sees it.
+
+**Offline mode on purpose.** It keeps the demo answering when quotas run out, makes the end-to-end tests deterministic, and gives customers a useful answer during an outage instead of an error page.
+
+## Quality
+
+| Check | What it covers |
+| --- | --- |
+| `npm test` | 76 unit tests (Vitest): normalisation, search, citations, failover, offline answers, prompt rules, request validation, rate limiting, knowledge-base schema |
+| `npm run eval` | Retrieval eval: 36 real-world questions in both languages. Right source ranked first in 97.2%, in the top 3 in 100% |
+| `npm run test:e2e` | Playwright on desktop and phone: chat flows, Arabic RTL, language switching, reload persistence, API contract, security headers, and an axe WCAG 2.2 AA scan in both languages |
+| `npm run lint` / `npm run typecheck` | ESLint 10 and TypeScript in strict mode with `noUncheckedIndexedAccess` |
+
+CI runs all of it on every push, plus a Docker build. No secrets are needed.
+
+## Security
+
+- Content Security Policy, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy and HSTS in production. Only `/embed` can be framed.
+- `/api/chat` rejects cross-origin calls unless the origin is listed in `ALLOWED_ORIGINS`.
+- Rate limiting per client IP, with a capped key store so it cannot be used to exhaust memory.
+- Markdown is rendered without raw HTML, and links are limited to `http`, `https`, `mailto` and `tel`.
+- The Docker image runs as a non-root user and has a health check.
+
+## Use it for your own company
+
+1. Copy `knowledge/nilora.json` and replace the content. The schema in `src/lib/kb/schema.ts` tells you exactly what is required.
+2. Point `knowledge/index.ts` at the new file.
+3. Run `npm test`. The schema test fails loudly if something is missing.
+4. Replace the questions in `src/lib/kb/golden.test.ts` with your customers' real questions, and keep `npm run eval` green.
+
+## Embed on any website
+
+```html
+<script src="https://your-dalil-host/widget.js" data-lang="ar" defer></script>
+```
+
+| Attribute | Values | Default |
+| --- | --- | --- |
+| `data-lang` | `ar`, `en` | the page's `<html lang>` |
+| `data-position` | `left`, `right` | `right`, or `left` on Arabic pages |
+| `data-label` | any text | an accessible name for the launcher |
+
+The chat runs in an iframe on Dalil's own origin, so the host page's styles and scripts cannot reach it. Escape closes it and focus returns to the launcher.
+
+## Configuration
+
+| Variable | Purpose |
+| --- | --- |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | Gemini key (free tier works) |
+| `GROQ_API_KEY` | Optional Groq key for the second provider |
+| `AI_MODELS` | Ordered chain, for example `google:gemini-flash-latest,groq:openai/gpt-oss-120b`. Providers without a key are skipped; offline is always last |
+| `RATE_LIMIT_PER_MINUTE` | Chat requests per IP per minute (default 10) |
+| `ALLOWED_ORIGINS` | Extra origins allowed to call the API directly |
+| `NEXT_PUBLIC_SITE_URL` | Public URL, used for Open Graph images |
+
+`GET /api/health` reports the mode (`llm` or `offline`), the model chain and the knowledge-base version.
+
+## Deploy
+
+**Vercel:** import the repository and add the environment variables.
+
+**Docker:**
 
 ```bash
-docker build -t thromind-ai .
-docker run -p 3000:3000 --env-file .env thromind-ai
+docker build -t dalil .
+docker run -p 3000:3000 -e GOOGLE_GENERATIVE_AI_API_KEY=your-key dalil
 ```
 
-## Updating the knowledge base
+## Project layout
 
-Edit `app/data/thromind.json` (products, pricing, policies). It is read on every request, so changes apply immediately in development and on the next deploy in production.
-
-## Project Structure
-
-```
-.
-├── app/
-│   ├── api/chat/route.ts     # Streaming chat endpoint + system prompt
-│   ├── components/           # Chat bubble, loader, suggested prompts
-│   ├── data/thromind.json    # Knowledge base
-│   ├── layout.tsx · page.tsx · global.css
-├── scripts/loadDb.ts         # Optional: seed Astra DB embeddings
-├── Dockerfile                # Multi-stage, standalone output
-└── next.config.ts
+```text
+knowledge/            company data (JSON) and the active-company switch
+src/app/              pages, /embed, API routes, icons and Open Graph image
+src/components/       chat workspace, messages, composer, knowledge panel
+src/lib/ai/           failover model, offline model, prompt, citations, provider registry
+src/lib/kb/           schema, sources, search, retrieval eval
+src/lib/security/     request validation and rate limiting
+src/lib/text/         Arabic and English normalisation
+public/widget.js      the embeddable launcher
+e2e/                  Playwright tests
 ```
 
-## Tests
+## Scripts
 
-```bash
-npm run lint
-OPENAI_API_KEY=placeholder npm run build
-```
-
-CI runs the linter and a production build on every push.
-
-## Roadmap
-
-- [ ] Retrieval (RAG) over the vector store for large knowledge bases
-- [ ] Per-IP rate limiting and conversation analytics
-- [ ] Automated evaluation set for answer quality
+| Command | Does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` / `npm start` | Production build and server |
+| `npm test` | Unit tests |
+| `npm run eval` | Retrieval eval with a per-question table |
+| `npm run test:e2e` | End-to-end tests (build first; locally `PW_CHANNEL=msedge` or `chrome` reuses an installed browser) |
+| `npm run lint` / `npm run typecheck` | Static checks |
 
 ## Author
 
 [Mosab Mohammed Alawad](https://github.com/mosab3482) · [LinkedIn](https://www.linkedin.com/in/mosab3482/)
+
+Released under the [MIT License](LICENSE). Nilora Technologies, its people, prices, addresses and phone numbers are fictional.
