@@ -11,6 +11,11 @@ updates:
         patterns: ["next", "react", "react-dom", "eslint-config-next", "@types/react", "@types/react-dom"]
       dev-tools:
         dependency-type: development
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet, so lint fails.
+      # Remove this once it does.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
