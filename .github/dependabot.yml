@@ -16,6 +16,9 @@ updates:
       # Remove this once it does.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # Keep the Node types on the major in .nvmrc (24). Raise both together.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     open-pull-requests-limit: 5
 
   - package-ecosystem: github-actions
