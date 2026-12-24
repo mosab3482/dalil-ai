@@ -35,6 +35,8 @@ export default defineConfig({
     env: {
       GOOGLE_GENERATIVE_AI_API_KEY: "",
       GROQ_API_KEY: "",
+      OPENROUTER_API_KEY: "",
+      AI_MODELS: "",
       RATE_LIMIT_PER_MINUTE: "1000",
     },
   },

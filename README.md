@@ -24,7 +24,7 @@ The demo runs for **Nilora Technologies**, a fictional Sudanese company that sel
 
 - **Arabic and English.** Replies in the language of the question. The whole interface mirrors for Arabic, and each message carries its own `lang` and direction, so an Arabic answer inside the English interface still reads right to left with the right font and pronunciation.
 - **Every fact is cited.** The model writes source ids such as `[faq.trial]`. The app turns them into numbered chips that open the entry in the side panel. Ids that do not exist are dropped, so a citation can never point at nothing.
-- **Free models, with failover.** Gemini Flash first, then Gemini Flash-Lite, then Groq. When a quota or outage error hits, even one that only shows up after the stream has started, the next model takes over.
+- **Free models, with failover.** Gemini Flash first, then Gemini Flash-Lite, then Groq, then a free Gemma model through OpenRouter. When a quota or outage error hits, even one that only shows up after the stream has started, the next model takes over.
 - **Works with no API key at all.** The last link in the chain is an offline knowledge search. It answers with the closest entries, splits two-part questions, and cites them, so the demo keeps answering when quotas run out and CI needs no secrets.
 - **Embeddable.** One script tag adds a launcher button and a chat window to any website.
 
@@ -43,9 +43,9 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. With no keys the app runs in offline mode. For real model answers, copy `.env.example` to `.env.local` and add a free key from [Google AI Studio](https://aistudio.google.com/apikey) and, optionally, from [Groq](https://console.groq.com/keys).
+Open http://localhost:3000. With no keys the app runs in offline mode. For real model answers, copy `.env.example` to `.env.local` and add a free key from [Google AI Studio](https://aistudio.google.com/apikey) and, optionally, from [Groq](https://console.groq.com/keys) and [OpenRouter](https://openrouter.ai/keys). Each key you add is one more link before offline mode.
 
-> **Free tiers and privacy.** On Google's free tier, prompts may be used to improve Google's products. That is fine for this demo. For real customer conversations, use a paid key.
+> **Free tiers and privacy.** On Google's free tier, prompts may be used to improve Google's products, and free models on other services carry similar terms. That is fine for this demo. For real customer conversations, use a paid key. Free quotas are also small, often tens of requests a day per model, which is why the chain has several links and ends offline.
 
 ## How it works
 
@@ -61,7 +61,8 @@ flowchart LR
     F --> M1[Gemini Flash]
     F --> M2[Gemini Flash-Lite]
     F --> M3[Groq gpt-oss-120b]
-    F --> M4[Offline search]
+    F --> M4[OpenRouter Gemma 4 31B]
+    F --> M5[Offline search]
     F -- streamed answer<br/>+ model metadata --> UI
 ```
 
@@ -83,7 +84,7 @@ flowchart LR
 
 | Check | What it covers |
 | --- | --- |
-| `npm test` | 76 unit tests (Vitest): normalisation, search, citations, failover, offline answers, prompt rules, request validation, rate limiting, knowledge-base schema |
+| `npm test` | 80 unit tests (Vitest): normalisation, search, citations, failover, offline answers, prompt rules, request validation, rate limiting, knowledge-base schema |
 | `npm run eval` | Retrieval eval: 36 real-world questions in both languages. Right source ranked first in 97.2%, in the top 3 in 100% |
 | `npm run test:e2e` | Playwright on desktop and phone: chat flows, Arabic RTL, language switching, reload persistence, API contract, security headers, and an axe WCAG 2.2 AA scan in both languages |
 | `npm run lint` / `npm run typecheck` | ESLint 10 and TypeScript in strict mode with `noUncheckedIndexedAccess` |
@@ -125,7 +126,8 @@ The chat runs in an iframe on Dalil's own origin, so the host page's styles and 
 | --- | --- |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Gemini key (free tier works) |
 | `GROQ_API_KEY` | Optional Groq key for the second provider |
-| `AI_MODELS` | Ordered chain, for example `google:gemini-flash-latest,groq:openai/gpt-oss-120b`. Providers without a key are skipped; offline is always last |
+| `OPENROUTER_API_KEY` | Optional OpenRouter key for the third provider (free `:free` models) |
+| `AI_MODELS` | Ordered chain, for example `google:gemini-flash-latest,groq:openai/gpt-oss-120b,openrouter:openrouter/free`. Providers without a key are skipped; offline is always last |
 | `RATE_LIMIT_PER_MINUTE` | Chat requests per IP per minute (default 10) |
 | `ALLOWED_ORIGINS` | Extra origins allowed to call the API directly |
 | `NEXT_PUBLIC_SITE_URL` | Public URL, used for Open Graph images |

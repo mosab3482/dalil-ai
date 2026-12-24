@@ -76,7 +76,7 @@ const en = {
     "Dalil is an open-source support assistant. It answers customers in Arabic or English using only a company's own knowledge base, and shows where every fact came from.",
   aboutSteps: [
     "The company's products, prices, policies and FAQ live in one validated JSON file.",
-    "Each question is sent with that knowledge to a free LLM (Google Gemini, with Groq as a backup).",
+    "Each question is sent with that knowledge to a free LLM (Google Gemini, with Groq and OpenRouter as backups).",
     "The model must cite an entry for every fact. Citations to entries that do not exist are removed.",
     "If every model is unavailable, Dalil still answers with the closest knowledge-base entry.",
   ],
@@ -151,7 +151,7 @@ const ar: Dictionary = {
     "دليل مساعد مفتوح المصدر لخدمة العملاء. يجيب بالعربية أو الإنجليزية من قاعدة معرفة الشركة فقط، ويبيّن مصدر كل معلومة.",
   aboutSteps: [
     "منتجات الشركة وأسعارها وسياساتها وأسئلتها الشائعة موجودة في ملف JSON واحد يُتحقق من صحته.",
-    "يُرسل كل سؤال مع هذه المعرفة إلى نموذج لغوي مجاني (Google Gemini، و Groq كبديل).",
+    "يُرسل كل سؤال مع هذه المعرفة إلى نموذج لغوي مجاني (Google Gemini، مع Groq و OpenRouter كبديلين).",
     "على النموذج أن يذكر مصدراً لكل معلومة، وتُحذف أي إشارة لمصدر غير موجود.",
     "إذا تعطلت كل النماذج، يجيب دليل بأقرب مدخل من قاعدة المعرفة.",
   ],

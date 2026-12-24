@@ -1,28 +1,44 @@
 import { createGoogle } from "@ai-sdk/google";
 import { createGroq } from "@ai-sdk/groq";
+import type { LanguageModelV4 } from "@ai-sdk/provider";
+import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import type { KnowledgeBase } from "../kb/schema";
 import type { Source } from "../kb/sources";
 import type { ChainEntry } from "./fallback";
 import { createOfflineModel } from "./offline";
 
-export type ProviderId = "google" | "groq";
+export type ProviderId = "google" | "groq" | "openrouter";
 
 /**
  * Default order: Gemini Flash for quality, Flash-Lite when Flash hits its free
- * quota, then Groq on a different vendor entirely. The `-latest` aliases move
- * to new models automatically, so the defaults do not rot when ids retire.
+ * quota, Groq on a different vendor, then a free Gemma model through
+ * OpenRouter. The `-latest` aliases move to new models automatically, so the
+ * Gemini defaults do not rot when ids retire. If OpenRouter retires the Gemma
+ * id, that link fails and the chain moves on to offline search.
  */
-export const DEFAULT_MODELS =
-  "google:gemini-flash-latest,google:gemini-flash-lite-latest,groq:openai/gpt-oss-120b";
+export const DEFAULT_MODELS = [
+  "google:gemini-flash-latest",
+  "google:gemini-flash-lite-latest",
+  "groq:openai/gpt-oss-120b",
+  "openrouter:google/gemma-4-31b-it:free",
+].join(",");
 
 const KEY_ENV: Record<ProviderId, string> = {
   google: "GOOGLE_GENERATIVE_AI_API_KEY",
   groq: "GROQ_API_KEY",
+  openrouter: "OPENROUTER_API_KEY",
 };
 
 const PROVIDER_LABEL: Record<ProviderId, string> = {
   google: "Gemini",
   groq: "Groq",
+  openrouter: "OpenRouter",
+};
+
+const FACTORY: Record<ProviderId, (apiKey: string, modelId: string) => LanguageModelV4> = {
+  google: (apiKey, modelId) => createGoogle({ apiKey })(modelId),
+  groq: (apiKey, modelId) => createGroq({ apiKey })(modelId),
+  openrouter: (apiKey, modelId) => createOpenRouter({ apiKey }).chat(modelId),
 };
 
 export interface ModelSpec {
@@ -60,14 +76,11 @@ export function resolveChainConfig(env: Env): ResolvedModel[] {
 export const OFFLINE_ENTRY_ID = "offline:knowledge-search";
 
 export function createChain(env: Env, kb: KnowledgeBase, sources: Source[]): ChainEntry[] {
-  const build = ({ provider, modelId, apiKey }: ResolvedModel) =>
-    provider === "google" ? createGoogle({ apiKey })(modelId) : createGroq({ apiKey })(modelId);
-
   const entries: ChainEntry[] = resolveChainConfig(env).map((spec) => ({
     id: `${spec.provider}:${spec.modelId}`,
     label: `${PROVIDER_LABEL[spec.provider]} · ${spec.modelId}`,
     provider: spec.provider,
-    model: build(spec),
+    model: FACTORY[spec.provider](spec.apiKey, spec.modelId),
   }));
 
   entries.push({
