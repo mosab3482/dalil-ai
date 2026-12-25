@@ -24,7 +24,7 @@ The demo runs for **Nilora Technologies**, a fictional Sudanese company that sel
 
 - **Arabic and English.** Replies in the language of the question. The whole interface mirrors for Arabic, and each message carries its own `lang` and direction, so an Arabic answer inside the English interface still reads right to left with the right font and pronunciation.
 - **Every fact is cited.** The model writes source ids such as `[faq.trial]`. The app turns them into numbered chips that open the entry in the side panel. Ids that do not exist are dropped, so a citation can never point at nothing.
-- **Free models, with failover.** Gemini Flash first, then Gemini Flash-Lite, then Groq, then a free Gemma model through OpenRouter. When a quota or outage error hits, even one that only shows up after the stream has started, the next model takes over.
+- **Free models, with failover.** Gemini Flash-Lite first (the most generous free quota and an answer in a few seconds), then Gemini Flash, then Groq, then a free Gemma model through OpenRouter. When a quota or outage error hits, even one that only shows up after the stream has started, the next model takes over.
 - **Works with no API key at all.** The last link in the chain is an offline knowledge search. It answers with the closest entries, splits two-part questions, and cites them, so the demo keeps answering when quotas run out and CI needs no secrets.
 - **Embeddable.** One script tag adds a launcher button and a chat window to any website.
 
@@ -58,8 +58,8 @@ flowchart LR
     G --> P[Prompt with sources<br/>as tagged blocks]
     KB[(knowledge/nilora.json<br/>validated with zod)] --> R[Bilingual search] --> P
     P --> F[Failover model]
-    F --> M1[Gemini Flash]
-    F --> M2[Gemini Flash-Lite]
+    F --> M1[Gemini Flash-Lite]
+    F --> M2[Gemini Flash]
     F --> M3[Groq gpt-oss-120b]
     F --> M4[OpenRouter Gemma 4 31B]
     F --> M5[Offline search]

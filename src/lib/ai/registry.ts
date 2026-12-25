@@ -10,15 +10,17 @@ import { createOfflineModel } from "./offline";
 export type ProviderId = "google" | "groq" | "openrouter";
 
 /**
- * Default order: Gemini Flash for quality, Flash-Lite when Flash hits its free
- * quota, Groq on a different vendor, then a free Gemma model through
- * OpenRouter. The `-latest` aliases move to new models automatically, so the
+ * Default order: Gemini Flash-Lite first, because its free quota is the most
+ * generous and it answers in a few seconds; Flash when Flash-Lite runs out
+ * (on many free projects Flash has little or no quota, so leading with it
+ * cost every answer a 10 s timeout); Groq on a different vendor; then a free
+ * Gemma model through OpenRouter. The `-latest` aliases move to new models automatically, so the
  * Gemini defaults do not rot when ids retire. If OpenRouter retires the Gemma
  * id, that link fails and the chain moves on to offline search.
  */
 export const DEFAULT_MODELS = [
-  "google:gemini-flash-latest",
   "google:gemini-flash-lite-latest",
+  "google:gemini-flash-latest",
   "groq:openai/gpt-oss-120b",
   "openrouter:google/gemma-4-31b-it:free",
 ].join(",");

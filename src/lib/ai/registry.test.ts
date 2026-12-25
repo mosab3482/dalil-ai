@@ -43,6 +43,11 @@ describe("resolveChainConfig", () => {
     expect(chain.every((c) => c.provider === "google")).toBe(true);
   });
 
+  it("tries Gemini Flash-Lite before Flash by default", () => {
+    const chain = resolveChainConfig({ GOOGLE_GENERATIVE_AI_API_KEY: "test" });
+    expect(chain.map((c) => c.modelId)).toEqual(["gemini-flash-lite-latest", "gemini-flash-latest"]);
+  });
+
   it("puts OpenRouter last in the default chain, after Gemini and Groq", () => {
     const chain = resolveChainConfig({
       GOOGLE_GENERATIVE_AI_API_KEY: "test",
