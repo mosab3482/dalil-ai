@@ -17,6 +17,21 @@ export interface ChainEntry {
 export interface FallbackHooks {
   onAttemptError?: (entry: ChainEntry, error: unknown) => void;
   onSelected?: (entry: ChainEntry) => void;
+  /**
+   * How long one model may take to start answering before the next one is
+   * tried. A provider that hangs would otherwise use up the whole request
+   * time and the chain would never reach the offline model.
+   */
+  firstResponseTimeoutMs?: number;
+}
+
+const DEFAULT_FIRST_RESPONSE_TIMEOUT_MS = 10_000;
+
+export class FirstResponseTimeoutError extends Error {
+  constructor(modelId: string, ms: number) {
+    super(`${modelId}: no response within ${ms} ms`);
+    this.name = "FirstResponseTimeoutError";
+  }
 }
 
 /** Parts that mean the model has started answering: past this point we commit. */
@@ -37,9 +52,15 @@ type Peeked =
  * Free tiers often accept the request and then fail with a quota error inside
  * the stream; catching that here lets us still fail over to the next model.
  */
-async function peek(stream: ReadableStream<LanguageModelV4StreamPart>): Promise<Peeked> {
+async function peek(
+  stream: ReadableStream<LanguageModelV4StreamPart>,
+  signal: AbortSignal,
+): Promise<Peeked> {
   const reader = stream.getReader();
   const buffered: LanguageModelV4StreamPart[] = [];
+  // A timed-out attempt must not keep a reader waiting forever.
+  const stop = () => void reader.cancel().catch(() => {});
+  signal.addEventListener("abort", stop, { once: true });
 
   for (;;) {
     const { done, value } = await reader.read();
@@ -51,6 +72,7 @@ async function peek(stream: ReadableStream<LanguageModelV4StreamPart>): Promise<
     buffered.push(value);
     if (COMMIT_PARTS.has(value.type)) break;
   }
+  signal.removeEventListener("abort", stop);
 
   return {
     ok: true,
@@ -104,15 +126,37 @@ export function createFallbackModel(entries: ChainEntry[], hooks: FallbackHooks 
     },
 
     async doStream(options: LanguageModelV4CallOptions): Promise<LanguageModelV4StreamResult> {
+      const timeoutMs = hooks.firstResponseTimeoutMs ?? DEFAULT_FIRST_RESPONSE_TIMEOUT_MS;
       let lastError: unknown;
       for (const entry of entries) {
+        // Each attempt gets its own signal: the timeout aborts only this model,
+        // while an abort from the caller still reaches whichever model answers.
+        const attempt = new AbortController();
+        const forwardAbort = () => attempt.abort(options.abortSignal?.reason);
+        options.abortSignal?.addEventListener("abort", forwardAbort, { once: true });
+
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const timedOut = new Promise<never>((_, reject) => {
+          timer = setTimeout(() => {
+            reject(new FirstResponseTimeoutError(entry.id, timeoutMs));
+            attempt.abort();
+          }, timeoutMs);
+        });
+        const started = (async () => {
+          const result = await entry.model.doStream({ ...options, abortSignal: attempt.signal });
+          return { result, peeked: await peek(result.stream, attempt.signal) };
+        })();
+        started.catch(() => {}); // settles after the race when it lost to the timeout
+
         try {
-          const result = await entry.model.doStream(options);
-          const peeked = await peek(result.stream);
+          const { result, peeked } = await Promise.race([started, timedOut]);
+          clearTimeout(timer);
           if (!peeked.ok) throw peeked.error;
           hooks.onSelected?.(entry);
           return { ...result, stream: peeked.stream };
         } catch (error) {
+          clearTimeout(timer);
+          options.abortSignal?.removeEventListener("abort", forwardAbort);
           if (isAbort(error) || options.abortSignal?.aborted) throw error;
           hooks.onAttemptError?.(entry, error);
           lastError = error;

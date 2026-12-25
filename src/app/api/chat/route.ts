@@ -8,7 +8,9 @@ import { createRateLimiter } from "@/lib/security/rate-limit";
 import { LIMITS, getClientIp, isAllowedOrigin, parseChatRequest } from "@/lib/security/request";
 import { detectLanguage } from "@/lib/text/normalize";
 
-export const maxDuration = 30;
+// Up to four hosted models at 10 s each to start answering, then the offline
+// model, which always answers: the request must outlast the whole chain.
+export const maxDuration = 60;
 
 const limiter = createRateLimiter({
   limit: Number(process.env.RATE_LIMIT_PER_MINUTE) || 10,
