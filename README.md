@@ -134,7 +134,7 @@ The chat runs in an iframe on Dalil's own origin, so the host page's styles and 
 | `AI_MODELS` | Ordered chain, for example `google:gemini-flash-latest,groq:openai/gpt-oss-120b,openrouter:openrouter/free`. Providers without a key are skipped; offline is always last |
 | `RATE_LIMIT_PER_MINUTE` | Chat requests per IP per minute (default 10) |
 | `ALLOWED_ORIGINS` | Extra origins allowed to call the API directly |
-| `NEXT_PUBLIC_SITE_URL` | Public URL, used for Open Graph images |
+| `NEXT_PUBLIC_SITE_URL` | Public URL, used for Open Graph images. On Vercel it falls back to the production domain, which Vercel picks as the shortest one, so set it when the project has more than one domain |
 
 `GET /api/health` reports the mode (`llm` or `offline`), the model chain and the knowledge-base version.
 
