@@ -36,6 +36,27 @@ describe("buildInstructions", () => {
   });
 });
 
+describe("buildInstructions language", () => {
+  it("sends Arabic source text for Arabic questions, so prices stay in Arabic", () => {
+    const p = buildInstructions(kb, sources, { today: "2026-12-23", language: "ar" });
+    expect(p).toContain("خطة فايبر 300: 95 دولاراً شهرياً");
+    expect(p).not.toContain("USD 95");
+    expect(p).toContain(`title="${sources.find((s) => s.id === "product.fiber")!.titleAr}"`);
+  });
+
+  it("sends English source text by default", () => {
+    const p = buildInstructions(kb, sources, { today: "2026-12-23" });
+    expect(p).toContain("USD 95");
+    expect(p).not.toContain("دولاراً شهرياً");
+  });
+
+  it("tells the model to reuse the source wording instead of keeping Latin plan names", () => {
+    const p = buildInstructions(kb, sources, { today: "2026-12-23", language: "ar" });
+    expect(p).not.toMatch(/Latin letters/i);
+    expect(p).toMatch(/same language as the sources/i);
+  });
+});
+
 describe("selectSources", () => {
   it("keeps every source when the knowledge base is small", () => {
     expect(selectSources("refund", sources, 100)).toHaveLength(sources.length);

@@ -6,6 +6,7 @@ import type { ApiErrorCode, MessageMetadata } from "@/lib/chat-types";
 import { kb, sources } from "@/lib/kb";
 import { createRateLimiter } from "@/lib/security/rate-limit";
 import { LIMITS, getClientIp, isAllowedOrigin, parseChatRequest } from "@/lib/security/request";
+import { detectLanguage } from "@/lib/text/normalize";
 
 export const maxDuration = 30;
 
@@ -71,7 +72,9 @@ export async function POST(req: Request) {
 
   const result = streamText({
     model,
-    instructions: buildInstructions(kb, selectSources(request.lastUserText, sources)),
+    instructions: buildInstructions(kb, selectSources(request.lastUserText, sources), {
+      language: detectLanguage(request.lastUserText),
+    }),
     messages: request.messages,
     maxOutputTokens: 900,
     temperature: 0.2,
