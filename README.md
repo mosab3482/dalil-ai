@@ -12,7 +12,7 @@
 ![Vercel AI SDK 7](https://img.shields.io/badge/AI_SDK-7-000?logo=vercel)
 ![License MIT](https://img.shields.io/badge/license-MIT-0b6b57)
 
-**[Live demo](https://dalil-ai-udfw.vercel.app)** · [بالعربية](https://dalil-ai-udfw.vercel.app/?lang=ar)
+**[Live demo](https://dalil-assistant.vercel.app)** · [بالعربية](https://dalil-assistant.vercel.app/?lang=ar)
 
 </div>
 
@@ -36,7 +36,7 @@ The demo runs for **Nilora Technologies**, a fictional Sudanese company that sel
 
 ## Try it
 
-The [live demo](https://dalil-ai-udfw.vercel.app) runs on Vercel with free Gemini quota. If the quota runs out for the day, it answers from offline search instead, and the line under each answer says which one replied.
+The [live demo](https://dalil-assistant.vercel.app) runs on Vercel with free Gemini quota. If the quota runs out for the day, it answers from offline search instead, and the line under each answer says which one replied.
 
 To run it yourself you need Node.js 22 or newer.
 
