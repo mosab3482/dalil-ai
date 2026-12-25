@@ -9,6 +9,8 @@ export function GET() {
   return Response.json(
     {
       status: "ok",
+      // Which build is answering; set by Vercel, null elsewhere.
+      commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
       mode: chain.length > 1 ? "llm" : "offline",
       models: chain.map(({ id, label }) => ({ id, label })),
       knowledgeBase: {
