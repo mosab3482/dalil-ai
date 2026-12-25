@@ -55,6 +55,12 @@ describe("buildInstructions language", () => {
     expect(p).not.toMatch(/Latin letters/i);
     expect(p).toMatch(/same language as the sources/i);
   });
+
+  it("asks Arabic replies to write amounts in Arabic, not as USD or $", () => {
+    const p = buildInstructions(kb, sources, { today: "2026-12-23", language: "ar" });
+    expect(p).toContain("دولاراً");
+    expect(p).toMatch(/never "USD" or "\$"/);
+  });
 });
 
 describe("selectSources", () => {

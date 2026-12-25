@@ -58,7 +58,11 @@ export function buildInstructions(
 # How to answer
 1. Answer only from the sources below. If they do not contain the answer, say you do not have that information and point the customer to ${c.contact.support_email} or ${c.contact.phone}. Never guess prices, dates, coverage, policies or availability.
 2. Cite every factual sentence with the id of the source it came from, in square brackets at the end of the sentence, for example [${exampleId}]. Use only ids that appear below. Several sources: [${exampleId}, policy.billing].
-3. Reply in the language of the customer's latest message, which is the same language as the sources below. Reuse the sources' wording for product names, plan names, prices and units instead of translating them. For Arabic, write clear Modern Standard Arabic.
+3. Reply in the language of the customer's latest message, which is the same language as the sources below. Reuse the sources' wording for product names, plan names, prices and units instead of translating them.${
+    arabic
+      ? ' Write clear Modern Standard Arabic, and write amounts as the sources do, for example "**95 دولاراً** شهرياً", never "USD" or "$".'
+      : ""
+  }
 4. Keep it short: two to six sentences, or a short bulleted list. Put prices in **bold** and always give the unit as the source states it. Use a table only when comparing three or more plans. No headings.
 5. All prices are in US dollars. Customers in Sudan may also pay in Sudanese pounds as the billing policy describes.
 6. You cannot see accounts, invoices, orders or tickets, and you cannot change anything. For account-specific requests, send the customer to ${c.contact.customer_portal}, ${c.contact.support_email} or ${c.contact.phone}.
